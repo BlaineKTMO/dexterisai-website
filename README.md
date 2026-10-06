@@ -7,9 +7,12 @@ any static host (Netlify, Vercel, Cloudflare Pages, S3, GitHub Pages).
 index.html                 all page content
 favicon.svg
 assets/styles.css          design system + layout
-assets/app.js              theme toggle, nav, reveal, hero canvas
+assets/app.js              mobile menu, header state, contact form
 assets/logo.svg            the mark, standalone
-assets/dexteris-mark.png   original logo (OG share image)
+assets/dexteris-mark.png   original logo artwork
+assets/brand/              logo lockups (mark + wordmark), side and stacked, for light and dark
+assets/photos/             hero and service photos (stock placeholders, see below)
+assets/g1-teleop-mirror.jpg  our G1 teleoperation photo, used as the OG share image
 ```
 
 ## Deployment
@@ -23,20 +26,29 @@ Pages caches assets for 10 minutes, so `index.html` loads `styles.css` and `app.
 
 ## Design
 
-Soft-UI, used sparingly. Depth is spent on four things only: the header bar, the hero
-stage, the form fields, and the primary button. Everything else is flat and separated
-by hairline rules, so the page reads as documentation rather than as a demonstration
-of the shadow technique.
+Corporate clean, modelled on Boston Dynamics: white pages, large bold headlines in near-black,
+grey body copy, square-cornered photography in alternating left/right rows, and one deep navy
+band (the logo's navy) for the case study. Orange (`#e8703a`, from the logo) is the action
+colour: pill buttons and the tinted circle behind "Discuss…" links. No soft shadows.
 
-Palette comes from the logo — `#e8703a` orange, `#3a5d80` navy, on a blue-grey neutral
-mixed toward the navy. Type is **Archivo** (display) over **IBM Plex Sans** (body) with
-**IBM Plex Mono** for labels and data. Both light and dark themes are designed; the
-theme follows the OS, and the header toggle overrides and persists it.
+Type is **Montserrat** (a free stand-in for Boston Dynamics' Gotham). The wordmark in the
+header and footer stays **Archivo** wide extra-bold, matching the logo PNGs in `assets/brand/`.
 
-The hero canvas is the logo animated: the filled node is the base joint, the two
-strokes are links, the open ring is the end effector, and the navy stroke is the rail.
-It solves two-link IK toward targets it picks at random, and holds still under
-`prefers-reduced-motion`.
+Page order: header with a Contact pill, full-bleed photo hero, platforms strip, services as four
+alternating photo rows, case study on the navy band, about and leadership, contact form, footer.
+
+The case study is text only. The hero and service photos in `assets/photos/` are stock
+placeholders until we have our own; replace a file in place, keeping its name, to swap one. All
+are under the free
+[Pexels license](https://www.pexels.com/license/) (no attribution required, credited here anyway):
+
+| File | Photo | Photographer |
+|---|---|---|
+| `hero-assembly-line.jpg` | [pexels.com/photo/19233057](https://www.pexels.com/photo/19233057/) | Hyundai Motor Group |
+| `service-applied-ai.jpg` | [pexels.com/photo/36522028](https://www.pexels.com/photo/36522028/) | Peter Xie |
+| `service-vision.jpg` | [pexels.com/photo/32778341](https://www.pexels.com/photo/32778341/) | Youn Seung Jin |
+| `service-robotics.jpg` | [pexels.com/photo/19319639](https://www.pexels.com/photo/19319639/) | Hyundai Motor Group |
+| `service-industrial.jpg` | [pexels.com/photo/11951215](https://www.pexels.com/photo/11951215/) | Alex |
 
 ## The contact form
 
@@ -49,5 +61,4 @@ mail client addressed to `MAIL_TO`.
 ## Accessibility
 
 Skip link, visible focus rings, `aria-expanded` on the mobile menu, reduced motion
-respected. Content is visible at rest — the reveal animation only arms elements that
-start below the fold, so the first paint is the finished page.
+respected for smooth scrolling.
