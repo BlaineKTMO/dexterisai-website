@@ -27,8 +27,8 @@ Pages caches assets for 10 minutes, so `index.html` loads `styles.css` and `app.
 
 Built from the DexterisAI brand kit in Notion (colors, type, gradients, voice). Dark ink
 (`#0A1220`) and warm paper (`#F3F1EA`) sections, with signal orange (`#E8703A`) for buttons,
-rules and the logo. Gradients (Beam, Light, Ember, Harbor, Molten) mark the hero, pilot, price
-card, case study and lab. No cyan, no green, no drop-shadow cards.
+rules and the logo. Gradients (Beam, Light, Ember, Harbor) mark the hero, pilot, price
+card and case study. No cyan, no green, no drop-shadow cards.
 
 Headings are **Space Grotesk** (300, with one bold phrase at 700). Body and labels are
 **Inter**. The header and footer wordmark stays **Archivo** wide extra-bold, matching the logo
@@ -37,13 +37,13 @@ PNGs in `assets/brand/`.
 No photos on the page. The one image file left, `g1-teleop-mirror.jpg`, is the share image.
 
 The signature detail is the stacked rule: a 3px double ink rule, then a 1px rule above each
-item. It's used in the pilot timeline, "What you get", the lab steps and the principles.
+item. It's used in the pilot timeline, "What you get" and the principles.
 
 Page order: header, hero with the animated logo trail and the platforms strip, Work with us
-(Discovery, Pilot, Build), Services (scroll-driven), the two-week pilot, the G1 case study, the
-Lab, How we work, contact, footer.
+(Discovery, Pilot, Build), Services (scroll-driven), the two-week pilot, the G1 case study, How we work, contact, footer.
 
-Motion: the hero trail draws itself once on load (about 3 seconds), and the services sequence
+Motion: on load the hero circle draws and fills in the middle of the screen, slides into
+its place in the logo trail, the trail draws in and the text fades up (about 3.5 seconds, once), and the services sequence
 runs on CSS scroll-driven animations. Both show the finished state under reduced motion, and
 browsers without scroll timelines show the services sequence finished.
 
