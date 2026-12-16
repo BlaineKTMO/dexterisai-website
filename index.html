@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://dexterisai.com/">
-<link rel="stylesheet" href="assets/styles.css?v=84adb4e1">
+<link rel="stylesheet" href="assets/styles.css?v=4b5c4393">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +41,6 @@
       <a href="#engage">Work with us</a>
       <a href="#services">Services</a>
       <a href="#work">Case study</a>
-      <a href="#lab">Lab</a>
       <a href="#about">How we work</a>
       <a class="nav-cta" href="#contact">Start a pilot</a>
     </nav>
@@ -59,7 +58,6 @@
   <svg class="trail" aria-hidden="true" viewBox="0 0 680 900" preserveAspectRatio="xMinYMid meet">
     <defs>
       <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
-      <radialGradient id="orb"><stop offset="0" stop-color="#FFF1E4"/><stop offset=".45" stop-color="#FFB47E"/><stop offset="1" stop-color="#E8703A" stop-opacity="0"/></radialGradient>
       <linearGradient id="trail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B0430C"/><stop offset=".55" stop-color="#E8703A"/><stop offset="1" stop-color="#FFB47E"/></linearGradient>
     </defs>
     <!-- echo lines: static -->
@@ -73,9 +71,12 @@
     <path class="t-draw t-link1" pathLength="1" d="M140 300 V800" fill="none" stroke="#E8703A" stroke-width="22" filter="url(#glow)" opacity=".9"/>
     <path class="t-draw t-link2" pathLength="1" d="M432 300 H134" fill="none" stroke="url(#trail-u)" stroke-width="12"/>
     <path class="t-draw t-link1" pathLength="1" d="M140 294 V800" fill="none" stroke="url(#trail-u)" stroke-width="12"/>
-    <circle class="t-draw t-ring-glow" pathLength="1" cx="534" cy="300" r="92" fill="none" stroke="#FFB47E" stroke-width="22" filter="url(#glow)" opacity=".8" transform="rotate(180 534 300)"/>
-    <circle class="t-draw t-ring" pathLength="1" cx="534" cy="300" r="92" fill="none" stroke="#FFB47E" stroke-width="12" transform="rotate(180 534 300)"/>
-    <circle class="t-orb" cx="534" cy="300" r="110" fill="url(#orb)"/>
+    <!-- the hub (end-effector circle) starts mid-screen on load, fills, then slides here; see app.js -->
+    <g class="t-hub">
+      <circle class="t-fill" cx="534" cy="300" r="86" fill="#FFB47E"/>
+      <circle class="t-draw t-ring-glow" pathLength="1" cx="534" cy="300" r="92" fill="none" stroke="#FFB47E" stroke-width="22" filter="url(#glow)" opacity=".8" transform="rotate(180 534 300)"/>
+      <circle class="t-draw t-ring" pathLength="1" cx="534" cy="300" r="92" fill="none" stroke="#FFB47E" stroke-width="12" transform="rotate(180 534 300)"/>
+    </g>
     <g class="t-base">
       <circle cx="140" cy="800" r="40" fill="#E8703A" filter="url(#glow)"/>
       <circle cx="140" cy="800" r="28" fill="#E8703A"/>
@@ -268,34 +269,6 @@
   </div>
 </section>
 
-<!-- ============ LAB ============ -->
-<section class="sec" id="lab">
-  <div class="wrap">
-    <div class="lab-head">
-      <div>
-        <p class="label">The lab · in development</p>
-        <h2 class="title">Teaching robots <strong>from human hands.</strong></h2>
-      </div>
-      <p class="lab-intro">We're building a teleoperation glove and data platform. A person does a task once in the glove, and a robot hand learns it from the recording. It builds on the teleoperation and training pipeline from our G1 work.</p>
-    </div>
-    <div class="stack">
-      <div>
-        <div class="lab-step"><span class="lab-dot"></span><b>Hand</b></div>
-        <p class="lab-text">A person does the task once, wearing the glove.</p>
-      </div>
-      <div>
-        <div class="lab-step"><span class="lab-line"></span><b>Data</b></div>
-        <p class="lab-text">The glove records joint angles and contact, synced with video.</p>
-      </div>
-      <div>
-        <div class="lab-step"><span class="lab-ring"></span><b>Robot</b></div>
-        <p class="lab-text">A robot hand trains on the recording.</p>
-      </div>
-    </div>
-    <p class="lab-note">This is a pilot. We'll post results here once they're measured.</p>
-  </div>
-</section>
-
 <!-- ============ HOW WE WORK ============ -->
 <section class="sec paper" id="about">
   <div class="wrap">
@@ -388,12 +361,12 @@
     </div>
     <nav class="foot-nav" aria-label="Footer">
       <div><span>Work with us</span><a href="#engage">Discovery</a><a href="#sprint">Two-week pilot</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
-      <div><span>Company</span><a href="#work">Case study</a><a href="#lab">Lab</a><a href="#about">How we work</a></div>
+      <div><span>Company</span><a href="#work">Case study</a><a href="#about">How we work</a></div>
     </nav>
   </div>
   <div class="wrap copy">&copy; <span id="yr">2026</span> DexterisAI. All rights reserved.</div>
 </footer>
 
-<script src="assets/app.js?v=a9007f8d"></script>
+<script src="assets/app.js?v=68c41b42"></script>
 </body>
 </html>

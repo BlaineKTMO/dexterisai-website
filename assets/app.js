@@ -23,6 +23,22 @@
     }
   });
 
+  /* ---------- hero intro ---------- */
+  // The hub circle starts in the middle of the screen. Its offset is measured here because
+  // the trail scales with the viewport. Skipped for reduced motion or a mid-page load.
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || window.scrollY > 0) return;
+    var svg = document.querySelector('.trail');
+    var hub = svg && svg.querySelector('.t-hub');
+    var m = svg && svg.getScreenCTM();
+    if (!hub || !m) return;
+    var r = hub.querySelector('.t-ring').getBoundingClientRect();
+    if (!r.width) return;
+    hub.style.setProperty('--dx', (innerWidth / 2 - (r.left + r.width / 2)) / m.a + 'px');
+    hub.style.setProperty('--dy', (innerHeight / 2 - (r.top + r.height / 2)) / m.d + 'px');
+    document.documentElement.classList.add('intro');
+  })();
+
   /* ---------- header state + active link ---------- */
   var header = document.getElementById('header');
   var links = [].slice.call(nav.querySelectorAll('a:not(.nav-cta)'));
