@@ -1,4 +1,4 @@
-/* Dexteris AI — navigation and contact form */
+/* DexterisAI: menu, header state, contact form */
 (function () {
   'use strict';
 
@@ -16,6 +16,28 @@
   nav.addEventListener('click', function (e) {
     if (e.target.tagName === 'A') setMenu(false);
   });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.getAttribute('data-open') === 'true') {
+      setMenu(false);
+      burger.focus();
+    }
+  });
+
+  /* ---------- hero intro ---------- */
+  // The hub circle starts in the middle of the screen. Its offset is measured here because
+  // the trail scales with the viewport. Skipped for reduced motion or a mid-page load.
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || window.scrollY > 0) return;
+    var svg = document.querySelector('.trail');
+    var hub = svg && svg.querySelector('.t-hub');
+    var m = svg && svg.getScreenCTM();
+    if (!hub || !m) return;
+    var r = hub.querySelector('.t-ring').getBoundingClientRect();
+    if (!r.width) return;
+    hub.style.setProperty('--dx', (innerWidth / 2 - (r.left + r.width / 2)) / m.a + 'px');
+    hub.style.setProperty('--dy', (innerHeight / 2 - (r.top + r.height / 2)) / m.d + 'px');
+    document.documentElement.classList.add('intro');
+  })();
 
   /* ---------- header state + active link ---------- */
   var header = document.getElementById('header');
@@ -46,21 +68,21 @@
     e.preventDefault();
     var v = function (id) { return (document.getElementById(id).value || '').trim(); };
     if (!v('f-name') || !v('f-email') || !v('f-msg')) {
-      note.textContent = 'Please fill in your name, email, and project details.';
+      note.textContent = 'Please add your name, your email, and your hardware and goal.';
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('f-email'))) {
       note.textContent = 'Please enter a valid email address.';
       return;
     }
-    var subject = 'Project enquiry — ' + (v('f-org') || v('f-name'));
+    var subject = 'Website enquiry: ' + (v('f-org') || v('f-name'));
 
     if (!FORM_KEY) {
       var body = [
         'Name: ' + v('f-name'),
         'Email: ' + v('f-email'),
-        'Organisation: ' + (v('f-org') || '—'),
-        'Stage: ' + v('f-stage'),
+        'Company: ' + (v('f-org') || '—'),
+        'Interested in: ' + v('f-stage'),
         '',
         v('f-msg')
       ].join('\n');
@@ -92,10 +114,10 @@
       .then(function (d) {
         if (!d.success) throw new Error(d.message);
         form.reset();
-        note.textContent = 'Thank you. Your message has been sent and we’ll be in touch shortly.';
+        note.textContent = 'Thanks, it’s sent. We reply within two business days.';
       })
       .catch(function () {
-        note.innerHTML = 'Your message could not be sent. Please email <a href="mailto:' + MAIL_TO + '">'
+        note.innerHTML = 'That didn’t go through. Please email <a href="mailto:' + MAIL_TO + '">'
           + MAIL_TO + '</a> instead.';
       })
       .then(function () { send.disabled = false; });

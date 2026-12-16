@@ -1,4 +1,4 @@
-# Dexteris AI — website
+# DexterisAI website
 
 Static site. No build step, no dependencies. Open `index.html`, or drop the folder on
 any static host (Netlify, Vercel, Cloudflare Pages, S3, GitHub Pages).
@@ -11,8 +11,7 @@ assets/app.js              mobile menu, header state, contact form
 assets/logo.svg            the mark, standalone
 assets/dexteris-mark.png   original logo artwork
 assets/brand/              logo lockups (mark + wordmark), side and stacked, for light and dark
-assets/photos/             hero and service photos (stock placeholders, see below)
-assets/g1-teleop-mirror.jpg  our G1 teleoperation photo, used as the OG share image
+assets/g1-teleop-mirror.jpg  our G1 teleoperation photo, used only as the og:image
 ```
 
 ## Deployment
@@ -26,29 +25,27 @@ Pages caches assets for 10 minutes, so `index.html` loads `styles.css` and `app.
 
 ## Design
 
-Corporate clean, modelled on Boston Dynamics: white pages, large bold headlines in near-black,
-grey body copy, square-cornered photography in alternating left/right rows, and one deep navy
-band (the logo's navy) for the case study. Orange (`#e8703a`, from the logo) is the action
-colour: pill buttons and the tinted circle behind "Discuss…" links. No soft shadows.
+Built from the DexterisAI brand kit in Notion (colors, type, gradients, voice). Dark ink
+(`#0A1220`) and warm paper (`#F3F1EA`) sections, with signal orange (`#E8703A`) for buttons,
+rules and the logo. Gradients (Beam, Light, Ember, Harbor) mark the hero, pilot, price
+card and case study. No cyan, no green, no drop-shadow cards.
 
-Type is **Montserrat** (a free stand-in for Boston Dynamics' Gotham). The wordmark in the
-header and footer stays **Archivo** wide extra-bold, matching the logo PNGs in `assets/brand/`.
+Headings are **Space Grotesk** (300, with one bold phrase at 700). Body and labels are
+**Inter**. The header and footer wordmark stays **Archivo** wide extra-bold, matching the logo
+PNGs in `assets/brand/`.
 
-Page order: header with a Contact pill, full-bleed photo hero, platforms strip, services as four
-alternating photo rows, case study on the navy band, about and leadership, contact form, footer.
+No photos on the page. The one image file left, `g1-teleop-mirror.jpg`, is the share image.
 
-The case study is text only. The hero and service photos in `assets/photos/` are stock
-placeholders until we have our own; replace a file in place, keeping its name, to swap one. All
-are under the free
-[Pexels license](https://www.pexels.com/license/) (no attribution required, credited here anyway):
+The signature detail is the stacked rule: a 3px double ink rule, then a 1px rule above each
+item. It's used in the pilot timeline, "What you get" and the principles.
 
-| File | Photo | Photographer |
-|---|---|---|
-| `hero-assembly-line.jpg` | [pexels.com/photo/19233057](https://www.pexels.com/photo/19233057/) | Hyundai Motor Group |
-| `service-applied-ai.jpg` | [pexels.com/photo/36522028](https://www.pexels.com/photo/36522028/) | Peter Xie |
-| `service-vision.jpg` | [pexels.com/photo/32778341](https://www.pexels.com/photo/32778341/) | Youn Seung Jin |
-| `service-robotics.jpg` | [pexels.com/photo/19319639](https://www.pexels.com/photo/19319639/) | Hyundai Motor Group |
-| `service-industrial.jpg` | [pexels.com/photo/11951215](https://www.pexels.com/photo/11951215/) | Alex |
+Page order: header, hero with the animated logo trail and the platforms strip, Work with us
+(Discovery, Pilot, Build), Services (scroll-driven), the two-week pilot, the G1 case study, How we work, contact, footer.
+
+Motion: on load the hero circle draws and fills in the middle of the screen, slides into
+its place in the logo trail, the trail draws in and the text fades up (about 3.5 seconds, once), and the services sequence
+runs on CSS scroll-driven animations. Both show the finished state under reduced motion, and
+browsers without scroll timelines show the services sequence finished.
 
 ## The contact form
 
@@ -60,5 +57,5 @@ mail client addressed to `MAIL_TO`.
 
 ## Accessibility
 
-Skip link, visible focus rings, `aria-expanded` on the mobile menu, reduced motion
-respected for smooth scrolling.
+Skip link, visible focus rings (2px soft orange), `aria-expanded` on the mobile menu, which
+also closes on Escape, and reduced motion respected for smooth scrolling and both animations.
