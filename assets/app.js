@@ -54,6 +54,47 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* ---------- how we work: principles tabs ---------- */
+  // Moves to the next principle every 4s (the bar's CSS animation is the timer) and loops.
+  // Keyboard focus pauses it, it only runs while on screen, and clicking or arrow keys pick one.
+  // With reduced motion it never moves on its own.
+  (function () {
+    var box = document.getElementById('rot');
+    if (!box) return;
+    var tabs = [].slice.call(box.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    var bar = box.querySelector('.pr-bar');
+    var i = 0;
+    function show(n, focus) {
+      i = (n + tabs.length) % tabs.length;
+      tabs.forEach(function (t, k) {
+        t.setAttribute('aria-selected', String(k === i));
+        t.tabIndex = k === i ? 0 : -1;
+        panels[k].hidden = k !== i;
+      });
+      if (focus) tabs[i].focus();
+      // restart the timer bar
+      bar.style.animation = 'none';
+      void bar.offsetWidth;
+      bar.style.animation = '';
+    }
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { show(k); });
+      t.addEventListener('keydown', function (e) {
+        var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (d) { e.preventDefault(); show(i + d, true); }
+      });
+    });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    bar.addEventListener('animationend', function () { show(i + 1); });
+    function pause(on) { box.classList.toggle('is-paused', on); }
+    box.addEventListener('focusin', function () { pause(true); });
+    box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) pause(false); });
+    new IntersectionObserver(function (es) {
+      box.classList.toggle('is-running', es[0].isIntersecting);
+    }, { threshold: 0.4 }).observe(box);
+  })();
+
   /* ---------- contact form → Web3Forms ---------- */
   // Public access key from web3forms.com; submissions go to the inbox it was issued to.
   // Left empty, the form falls back to opening the visitor's mail client.
