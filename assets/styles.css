@@ -8,7 +8,7 @@ body{margin:0;background:#0A1220;color:#EEF2F7;font-family:Inter,sans-serif}
 a{color:#FFB47E}a:hover{color:#E8703A}
 :focus-visible{outline:2px solid #FFB47E;outline-offset:3px}
 input,select,textarea{font:400 16px/1.4 Inter,sans-serif}
-.wrap{max-width:1280px;margin:0 auto;padding-inline:clamp(20px,5vw,80px)}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:clamp(20px,5vw,80px)}
 .sec{padding:128px 0}
 .paper{color:#0A1220;background:#F3F1EA}
 
@@ -192,21 +192,21 @@ input,select,textarea{font:400 16px/1.4 Inter,sans-serif}
 .lead ul{margin:22px 0 0;padding:0;list-style:none;font-size:15px}
 .lead li{padding:12px 0;border-top:1px solid #D8D4C8}
 .lead li:last-child{border-bottom:1px solid #D8D4C8}
-.principles-label{margin:96px 0 0}
+.principles-label{margin:64px 0 0}
 /* rotating principles */
-.rot{list-style:none;margin:20px 0 0;padding:0;border-top:3px double #0A1220;max-width:980px}
+.rot{list-style:none;margin:20px 0 0;padding:0;border-top:3px double #0A1220;max-width:720px}
 .rot-item{border-top:1px solid #0A1220;margin-top:10px}
-.rot-btn{display:flex;align-items:baseline;gap:28px;width:100%;min-height:44px;padding:22px 0 18px;border:0;background:none;color:#0A1220;text-align:left;cursor:pointer;font:inherit}
+.rot-btn{display:flex;align-items:baseline;gap:28px;width:100%;min-height:44px;padding:16px 0 12px;border:0;background:none;color:#0A1220;text-align:left;cursor:pointer;font:inherit}
 .rot-num{flex:none;width:32px;font-size:13px;font-weight:500;letter-spacing:.14em;color:#B0430C}
-.rot-name{font-family:'Space Grotesk',sans-serif;font-weight:300;font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.03em;opacity:.35;transition:opacity .4s}
+.rot-name{font-family:'Space Grotesk',sans-serif;font-weight:300;font-size:clamp(32px,3.4vw,52px);line-height:1;letter-spacing:-.03em;opacity:.35;transition:opacity .4s}
 .rot-btn:hover .rot-name{opacity:.7}
 .rot-btn[aria-expanded="true"] .rot-name{opacity:1;font-weight:500}
 .rot-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease}
 .rot-btn[aria-expanded="true"]+.rot-panel{grid-template-rows:1fr}
 .rot-panel>div{overflow:hidden;padding-left:60px}
-.rot-panel p{margin:0;padding-bottom:20px;max-width:560px;font-size:19px;line-height:1.55;color:#33415A;opacity:0;transition:opacity .4s ease .15s}
+.rot-panel p{margin:0;padding-bottom:14px;max-width:560px;font-size:17px;line-height:1.55;color:#33415A;opacity:0;transition:opacity .4s ease .15s}
 .rot-btn[aria-expanded="true"]+.rot-panel p{opacity:1}
-.rot-bar{display:block;height:3px;margin-bottom:24px;max-width:560px;background:#E8703A;transform:scaleX(0);transform-origin:left}
+.rot-bar{display:block;height:3px;margin-bottom:18px;max-width:560px;background:#E8703A;transform:scaleX(0);transform-origin:left}
 .rot.is-running .rot-btn[aria-expanded="true"]+.rot-panel .rot-bar{animation:rotBar 4s linear both}
 .rot.is-paused .rot-bar{animation-play-state:paused !important}
 @keyframes rotBar{to{transform:scaleX(1)}}
