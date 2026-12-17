@@ -56,7 +56,7 @@
 
   /* ---------- how we work: principles tabs ---------- */
   // Moves to the next principle every 4s (the bar's CSS animation is the timer) and loops.
-  // Hover or focus pauses it, it only runs while on screen, and clicking or arrow keys pick one.
+  // Keyboard focus pauses it, it only runs while on screen, and clicking or arrow keys pick one.
   // With reduced motion it never moves on its own.
   (function () {
     var box = document.getElementById('rot');
@@ -88,8 +88,6 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     bar.addEventListener('animationend', function () { show(i + 1); });
     function pause(on) { box.classList.toggle('is-paused', on); }
-    box.addEventListener('mouseenter', function () { pause(true); });
-    box.addEventListener('mouseleave', function () { pause(box.contains(document.activeElement)); });
     box.addEventListener('focusin', function () { pause(true); });
     box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) pause(false); });
     new IntersectionObserver(function (es) {
