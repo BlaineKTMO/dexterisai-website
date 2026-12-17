@@ -54,35 +54,47 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- how we work: rotating principles ---------- */
-  // Opens the next principle every 4s (the bar's CSS animation is the timer) and loops.
-  // Hover or keyboard focus pauses it; it only runs while on screen; clicking picks one.
-  // With reduced motion it never advances on its own.
+  /* ---------- how we work: principles tabs ---------- */
+  // Moves to the next principle every 4s (the bar's CSS animation is the timer) and loops.
+  // Hover or focus pauses it, it only runs while on screen, and clicking or arrow keys pick one.
+  // With reduced motion it never moves on its own.
   (function () {
-    var rot = document.getElementById('rot');
-    if (!rot) return;
-    var btns = [].slice.call(rot.querySelectorAll('.rot-btn'));
+    var box = document.getElementById('rot');
+    if (!box) return;
+    var tabs = [].slice.call(box.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    var bar = box.querySelector('.pr-bar');
     var i = 0;
-    var auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function open(n) {
-      i = (n + btns.length) % btns.length;
-      btns.forEach(function (b, k) { b.setAttribute('aria-expanded', String(k === i)); });
+    function show(n, focus) {
+      i = (n + tabs.length) % tabs.length;
+      tabs.forEach(function (t, k) {
+        t.setAttribute('aria-selected', String(k === i));
+        t.tabIndex = k === i ? 0 : -1;
+        panels[k].hidden = k !== i;
+      });
+      if (focus) tabs[i].focus();
+      // restart the timer bar
+      bar.style.animation = 'none';
+      void bar.offsetWidth;
+      bar.style.animation = '';
     }
-    btns.forEach(function (b, k) {
-      b.addEventListener('click', function () { open(k); });
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { show(k); });
+      t.addEventListener('keydown', function (e) {
+        var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (d) { e.preventDefault(); show(i + d, true); }
+      });
     });
-    if (!auto) return;
-    rot.addEventListener('animationend', function (e) {
-      if (e.animationName === 'rotBar') open(i + 1);
-    });
-    function pause(on) { rot.classList.toggle('is-paused', on); }
-    rot.addEventListener('mouseenter', function () { pause(true); });
-    rot.addEventListener('mouseleave', function () { pause(rot.contains(document.activeElement)); });
-    rot.addEventListener('focusin', function () { pause(true); });
-    rot.addEventListener('focusout', function (e) { if (!rot.contains(e.relatedTarget)) pause(false); });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    bar.addEventListener('animationend', function () { show(i + 1); });
+    function pause(on) { box.classList.toggle('is-paused', on); }
+    box.addEventListener('mouseenter', function () { pause(true); });
+    box.addEventListener('mouseleave', function () { pause(box.contains(document.activeElement)); });
+    box.addEventListener('focusin', function () { pause(true); });
+    box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) pause(false); });
     new IntersectionObserver(function (es) {
-      rot.classList.toggle('is-running', es[0].isIntersecting);
-    }, { threshold: 0.3 }).observe(rot);
+      box.classList.toggle('is-running', es[0].isIntersecting);
+    }, { threshold: 0.4 }).observe(box);
   })();
 
   /* ---------- contact form → Web3Forms ---------- */
