@@ -54,6 +54,40 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* ---------- scroll reveal ---------- */
+  // Content below the hero fades up as it enters the viewport, once. Siblings in the same
+  // group follow each other by 90ms. Ruled items also get an orange line drawing across them.
+  (function () {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var groups = [
+      '#main > section:not(.hero) .label', '#main > section:not(.hero) .title',
+      '.lede', '.contact-lede', '.facts',
+      '.cards > *', '.journey > *', '.areas-label', '.areas > li',
+      '.tl .stack > div', '.get h3', '.get-item', '.price',
+      '.csrow', '.cs-grid > div',
+      '.lead', '.principles .pr-body', '.form'
+    ];
+    var rules = '.areas > li, .tl .stack > div, .get-item, .cs-grid > div';
+    var seen = [];
+    groups.forEach(function (sel) {
+      [].forEach.call(document.querySelectorAll(sel), function (el) {
+        if (seen.indexOf(el) !== -1) return;
+        seen.push(el);
+        el.classList.add('rv');
+        if (el.matches(rules)) el.classList.add('rv-rule');
+        var sibs = [].filter.call(el.parentNode.children, function (c) { return c.matches(sel); });
+        var k = sibs.indexOf(el);
+        if (sibs.length > 1 && k > 0) el.style.setProperty('--rv-d', Math.min(k, 4) * 0.09 + 's');
+      });
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    seen.forEach(function (el) { io.observe(el); });
+  })();
+
   /* ---------- how we work: principles tabs ---------- */
   // Moves to the next principle every 4s (the bar's CSS animation is the timer) and loops.
   // Keyboard focus pauses it, it only runs while on screen, and clicking or arrow keys pick one.

@@ -28,11 +28,18 @@ input,select,textarea{font:400 16px/1.4 Inter,sans-serif}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#E8703A;color:#0A1220;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
-.btn:hover{background:#FFB47E;color:#0A1220}
+.btn{transition:background .25s ease,transform .25s ease}
+.btn:hover{background:#FFB47E;color:#0A1220;transform:translateY(-1px)}
 .btn-lg{min-height:56px;padding:0 30px;font-size:17px}
 .btn-md{min-height:52px;padding:0 30px;font-size:16px}
 .link-arrow{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#EEF2F7;font-weight:600;font-size:17px;text-decoration:none}
-.link-arrow svg{width:16px;height:16px}
+.link-arrow{position:relative}
+.link-arrow svg{width:16px;height:16px;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.link-arrow:hover{color:#EEF2F7}
+.link-arrow:hover svg{transform:translateX(4px)}
+/* short orange bar under the text that grows to full width on hover */
+.link-arrow::after{content:"";position:absolute;left:0;bottom:6px;width:28px;height:2px;background:linear-gradient(90deg,#B0430C,#E8703A 55%,#FFB47E);transition:width .8s cubic-bezier(.22,1,.36,1)}
+.link-arrow:hover::after{width:calc(100% - 26px)}
 
 /* ---------- header ---------- */
 .header{position:fixed;top:0;left:0;right:0;z-index:10;transition:background .2s}
@@ -44,7 +51,10 @@ input,select,textarea{font:400 16px/1.4 Inter,sans-serif}
 .wordmark b{color:#E8703A;margin-left:.35em;font-weight:800}
 .nav{display:flex;gap:34px;font-size:15px;font-weight:500}
 .nav a{color:#EEF2F7;text-decoration:none}
+.nav a{position:relative;transition:color .25s ease}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:#E8703A;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .nav a:hover,.nav a.is-active{color:#FFB47E}
+.nav a:hover::after,.nav a.is-active::after{transform:scaleX(1)}
 .nav .nav-cta{display:none}
 .burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #2A3A55;border-radius:999px;background:rgba(10,18,32,.6);color:#EEF2F7;cursor:pointer}
 .burger svg{width:20px;height:20px}
@@ -94,7 +104,10 @@ input,select,textarea{font:400 16px/1.4 Inter,sans-serif}
 
 /* ---------- work with us ---------- */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:64px;background:#2A3A55;border:1px solid #2A3A55}
-.card{background:#131F33;padding:40px;display:flex;flex-direction:column;gap:14px;min-height:280px}
+.card{position:relative;background:#131F33;padding:40px;display:flex;flex-direction:column;gap:14px;min-height:280px;transition:background .35s ease}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#B0430C,#E8703A 55%,#FFB47E);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.card:hover{background:#17243B}
+.card:hover::before{transform:scaleX(1)}
 .card h3{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:36px;letter-spacing:-.01em}
 .card p{margin:0;font-size:18px;line-height:1.5;color:#B4C0D0}
 .card .label-sm{font-size:13px;color:#FFB47E}
@@ -114,7 +127,7 @@ input,select,textarea{font:400 16px/1.4 Inter,sans-serif}
 .j-next .j-text{color:#EEF2F7}
 .areas-label{margin-top:96px}
 .areas{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 40px;border-top:3px double #2A3A55}
-.areas li{border-top:1px solid #2A3A55;margin-top:10px;padding-top:20px;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:22px;line-height:1.25}
+.areas li{position:relative;border-top:1px solid #2A3A55;margin-top:10px;padding-top:20px;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:22px;line-height:1.25}
 .areas span{display:block;margin-bottom:10px;font-family:Inter,sans-serif;font-size:13px;font-weight:500;letter-spacing:.14em;color:#FFB47E}
 
 /* ---------- pilot ---------- */
@@ -222,8 +235,25 @@ input,select,textarea{font:400 16px/1.4 Inter,sans-serif}
 .foot-nav div{display:flex;flex-direction:column;gap:12px}
 .foot-nav span{font-weight:600}
 .foot-nav a{color:#B4C0D0;text-decoration:none}
+.foot-nav a{transition:color .25s ease}
 .foot-nav a:hover{color:#FFB47E}
 .copy{margin-top:56px;padding-top:24px;border-top:1px solid #2A3A55;font-size:13px;color:#B4C0D0}
+
+/* ---------- scroll reveal ----------
+   app.js adds .rv to content blocks below the hero and .in when each one scrolls into view,
+   once. Siblings get a short stagger through --rv-d. Without JS nothing is hidden. */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease var(--rv-d,0s),transform .8s cubic-bezier(.22,1,.36,1) var(--rv-d,0s)}
+.rv.in{opacity:1;transform:none}
+/* rules that draw in from the left once their block is in view */
+.rv-rule{position:relative}
+.rv-rule::after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:#E8703A;transform:scaleX(0);transform-origin:left;opacity:.9}
+.rv-rule.in::after{animation:rvSweep 1.1s cubic-bezier(.22,1,.36,1) calc(var(--rv-d,0s) + .2s) both}
+@keyframes rvSweep{0%{transform:scaleX(0);opacity:.9}70%{transform:scaleX(1);opacity:.9}100%{transform:scaleX(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .rv-rule::after{display:none}
+  .btn,.btn:hover,.link-arrow:hover svg{transform:none}
+}
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
