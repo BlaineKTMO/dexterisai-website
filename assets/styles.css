@@ -183,8 +183,18 @@ input,select,textarea{font:400 16px/1.4 Inter,sans-serif}
 .cs-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px 48px;margin-top:56px}
 .cs-stats[hidden]{display:none}
 
-/* ---------- how we work: rotating principles ---------- */
-.rot{list-style:none;margin:64px 0 0;padding:0;border-top:3px double #0A1220;max-width:980px}
+/* ---------- how we work ---------- */
+.about-top{display:flex;flex-wrap:wrap;gap:64px}
+.about-top>div:first-child{flex:999 1 520px;min-width:0}
+.lead{flex:1 1 340px;align-self:flex-start;background:#FFFFFF;padding:40px;border-top:4px solid #E8703A}
+.lead h3{margin:14px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:32px}
+.lead-role{margin:4px 0 0;font-weight:600;color:#1B3856}
+.lead ul{margin:22px 0 0;padding:0;list-style:none;font-size:15px}
+.lead li{padding:12px 0;border-top:1px solid #D8D4C8}
+.lead li:last-child{border-bottom:1px solid #D8D4C8}
+.principles-label{margin:96px 0 0}
+/* rotating principles */
+.rot{list-style:none;margin:20px 0 0;padding:0;border-top:3px double #0A1220;max-width:980px}
 .rot-item{border-top:1px solid #0A1220;margin-top:10px}
 .rot-btn{display:flex;align-items:baseline;gap:28px;width:100%;min-height:44px;padding:22px 0 18px;border:0;background:none;color:#0A1220;text-align:left;cursor:pointer;font:inherit}
 .rot-num{flex:none;width:32px;font-size:13px;font-weight:500;letter-spacing:.14em;color:#B0430C}
