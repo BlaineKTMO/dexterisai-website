@@ -54,6 +54,37 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* ---------- how we work: rotating principles ---------- */
+  // Opens the next principle every 4s (the bar's CSS animation is the timer) and loops.
+  // Hover or keyboard focus pauses it; it only runs while on screen; clicking picks one.
+  // With reduced motion it never advances on its own.
+  (function () {
+    var rot = document.getElementById('rot');
+    if (!rot) return;
+    var btns = [].slice.call(rot.querySelectorAll('.rot-btn'));
+    var i = 0;
+    var auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function open(n) {
+      i = (n + btns.length) % btns.length;
+      btns.forEach(function (b, k) { b.setAttribute('aria-expanded', String(k === i)); });
+    }
+    btns.forEach(function (b, k) {
+      b.addEventListener('click', function () { open(k); });
+    });
+    if (!auto) return;
+    rot.addEventListener('animationend', function (e) {
+      if (e.animationName === 'rotBar') open(i + 1);
+    });
+    function pause(on) { rot.classList.toggle('is-paused', on); }
+    rot.addEventListener('mouseenter', function () { pause(true); });
+    rot.addEventListener('mouseleave', function () { pause(rot.contains(document.activeElement)); });
+    rot.addEventListener('focusin', function () { pause(true); });
+    rot.addEventListener('focusout', function (e) { if (!rot.contains(e.relatedTarget)) pause(false); });
+    new IntersectionObserver(function (es) {
+      rot.classList.toggle('is-running', es[0].isIntersecting);
+    }, { threshold: 0.3 }).observe(rot);
+  })();
+
   /* ---------- contact form → Web3Forms ---------- */
   // Public access key from web3forms.com; submissions go to the inbox it was issued to.
   // Left empty, the form falls back to opening the visitor's mail client.

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://dexterisai.com/">
-<link rel="stylesheet" href="assets/styles.css?v=4b5c4393">
+<link rel="stylesheet" href="assets/styles.css?v=ba39f784">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -270,50 +270,29 @@
 </section>
 
 <!-- ============ HOW WE WORK ============ -->
+<!-- Four principles. app.js opens the next one every 4 seconds and loops; hover or focus pauses it. -->
 <section class="sec paper" id="about">
   <div class="wrap">
-    <div class="about-top">
-      <div>
-        <p class="label">How we work</p>
-        <h2 class="title">Boutique <strong>by design.</strong></h2>
-        <p class="lede">A Detroit consultancy and research lab for applied AI and robotics. We add AI to the robots, arms and cameras clients already have, and we keep the team small so the people you talk to are the people building it.</p>
-      </div>
-      <div class="lead">
-        <p class="label-sm">Leadership</p>
-        <h3>Blaine Oania</h3>
-        <p class="lead-role">Founder and Principal Engineer</p>
-        <ul>
-          <li>5+ years in robotics, automation and manufacturing</li>
-          <!-- TODO: Blaine to confirm this wording before launch; the thesis is still in progress. -->
-          <li>M.S. Robotics and AI</li>
-          <li>B.S. Computer Science</li>
-          <li>Speaker, Michigan DevFest 2024: “How to Train Your Robot!”</li>
-        </ul>
-      </div>
-    </div>
-    <p class="label principles-label">Our principles</p>
-    <div class="stack">
-      <div>
-        <div class="pr-num">01</div>
-        <div class="pr-name">Direct</div>
-        <p class="pr-text">You work with the engineers writing the code. If something won't work, we'll tell you.</p>
-      </div>
-      <div>
-        <div class="pr-num">02</div>
-        <div class="pr-name">Applied</div>
-        <p class="pr-text">We start from the robots, arms and cameras you already run, not a new platform you have to buy.</p>
-      </div>
-      <div>
-        <div class="pr-num">03</div>
-        <div class="pr-name">Transformative</div>
-        <p class="pr-text">After the first fix, we look for new jobs your robots could do, especially ones that bring in revenue.</p>
-      </div>
-      <div>
-        <div class="pr-num">04</div>
-        <div class="pr-name">Frontier</div>
-        <p class="pr-text">We run our own research on robot learning. What works in the lab ends up in client projects.</p>
-      </div>
-    </div>
+    <p class="label">How we work</p>
+    <h2 class="title">Boutique <strong>by design.</strong></h2>
+    <ol class="rot" id="rot">
+      <li class="rot-item">
+        <button class="rot-btn" type="button" id="rot-b0" aria-expanded="true" aria-controls="rot-p0"><span class="rot-num">01</span><span class="rot-name">Direct</span></button>
+        <div class="rot-panel" id="rot-p0" role="region" aria-labelledby="rot-b0"><div><p>You work with the engineers writing the code. If something won't work, we'll tell you.</p><span class="rot-bar" aria-hidden="true"></span></div></div>
+      </li>
+      <li class="rot-item">
+        <button class="rot-btn" type="button" id="rot-b1" aria-expanded="false" aria-controls="rot-p1"><span class="rot-num">02</span><span class="rot-name">Applied</span></button>
+        <div class="rot-panel" id="rot-p1" role="region" aria-labelledby="rot-b1"><div><p>We start from the robots, arms and cameras you already run, not a new platform you have to buy.</p><span class="rot-bar" aria-hidden="true"></span></div></div>
+      </li>
+      <li class="rot-item">
+        <button class="rot-btn" type="button" id="rot-b2" aria-expanded="false" aria-controls="rot-p2"><span class="rot-num">03</span><span class="rot-name">Transformative</span></button>
+        <div class="rot-panel" id="rot-p2" role="region" aria-labelledby="rot-b2"><div><p>After the first fix, we look for new jobs your robots could do, especially ones that bring in revenue.</p><span class="rot-bar" aria-hidden="true"></span></div></div>
+      </li>
+      <li class="rot-item">
+        <button class="rot-btn" type="button" id="rot-b3" aria-expanded="false" aria-controls="rot-p3"><span class="rot-num">04</span><span class="rot-name">Frontier</span></button>
+        <div class="rot-panel" id="rot-p3" role="region" aria-labelledby="rot-b3"><div><p>We run our own research on robot learning. What works in the lab ends up in client projects.</p><span class="rot-bar" aria-hidden="true"></span></div></div>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -367,6 +346,6 @@
   <div class="wrap copy">&copy; <span id="yr">2026</span> DexterisAI. All rights reserved.</div>
 </footer>
 
-<script src="assets/app.js?v=68c41b42"></script>
+<script src="assets/app.js?v=dfb3a33f"></script>
 </body>
 </html>
